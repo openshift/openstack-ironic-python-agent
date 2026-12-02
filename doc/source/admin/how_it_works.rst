@@ -123,8 +123,12 @@ collectors are:
 ``pci-devices``
     Collects the list of PCI devices. Provides one key:
 
-    * ``pci_devices`` - list of objects with keys ``vendor_id`` and
-      ``product_id``.
+    * ``pci_devices`` - list of objects with keys ``vendor_id``,
+      ``device_id``, ``subsystem_vendor_id``, ``subsystem_id``, ``class``,
+      ``revision``, ``bus`` and ``numa_node_id``.
+      A ``product_id`` key containing the same value as ``device_id`` is
+      also provided but is deprecated and will be removed in a future
+      release.
 
 ``extra-hardware``
     Collects a vast list of facts about the systems, using the hardware_
@@ -189,7 +193,9 @@ fields:
 
 ``cpu``
     CPU information: ``model_name``, ``frequency``, ``count``,
-    ``architecture``, ``flags`` and ``socket_count``.
+    ``thread_count``, ``architecture``, ``flags`` and ``socket_count``.
+    ``count`` is deprecated in favor of ``thread_count``; both hold the
+    total number of logical CPUs (hardware threads) across all sockets.
 
 ``memory``
     RAM information: ``total`` (total size in bytes), ``physical_mb``
